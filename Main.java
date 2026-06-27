@@ -92,5 +92,25 @@ public class Main {
         System.out.println(company);
         System.out.println(investor);
         System.out.println(investment);
+
+        System.out.println("\n=== Exercise 5 Model Test ===");
+
+        Department department = new Department("Marketing");
+        User user = new User(1, 1, "john_doe", "password123", "John Doe", Gender.Male, "john@example.com", RoleUser.Manager);
+        Login login = new Login("john_doe", "password123");
+        Applicant applicant = new Applicant(100, "Emma", "Consultant", "Paris", Gender.Female, '7');
+        Proposal proposal = new Proposal("P001", "New Campaign", "Campaign proposal text", "2026-06-27", StatusProposal.Waiting, applicant.getApplicantId());
+        Report report = new Report(10, "2026-06-27");
+
+        user.userLogin();
+        user.addProposal(proposal);
+        user.createReports(report);
+        report.addProposal(proposal);
+
+        System.out.println(login + " status=" + login.loginStatus());
+        System.out.println(user);
+        System.out.println(applicant);
+        System.out.println(proposal);
+        System.out.println(report);
     }
 }
