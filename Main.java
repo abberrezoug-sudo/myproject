@@ -17,5 +17,21 @@ public class Main {
         System.out.println(square);
         System.out.println("Square side = " + square.getSide());
         System.out.println("Square area = " + square.getArea());
+
+        MyComplex c1 = new MyComplex(3, 4);
+        MyComplex c2 = new MyComplex(1, -2);
+        System.out.println(c1 + " + " + c2 + " = " + c1.addNew(c2));
+
+        c1.setValue(3, 4);
+        System.out.println(c1 + " - " + c2 + " = " + c1.subtractNew(c2));
+
+        c1.setValue(3, 4);
+        System.out.println(c1 + " * " + c2 + " = " + c1.multiply(new MyComplex(1, -2)));
+
+        c1.setValue(3, 4);
+        System.out.println(c1 + " / " + c2 + " = " + c1.divide(new MyComplex(1, -2)));
+
+        c1.setValue(3, 4);
+        System.out.println("conjugate(" + c1 + ") = " + c1.conjugate());
     }
 }
