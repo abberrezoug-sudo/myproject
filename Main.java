@@ -62,5 +62,35 @@ public class Main {
         program.addExercise(exercise);
         program.markComplete();
         System.out.println(program);
+
+        System.out.println("\n=== Exercise 4 Model Test ===");
+
+        Department department = new Department("Engineering");
+        Employee manager = new Employee("Alice", "1980-02-10", 120000);
+        Employee junior = new Junior("Bob", "1998-07-15", 45000);
+        Employee senior = new Senior("Carol", "1990-03-20", 90000, "5 years");
+
+        manager.createLinkWorksFor(department);
+        department.createLinkManages(manager);
+        manager.addManagedEmployee(senior);
+        senior.addManagedEmployee(junior);
+
+        City city = new City("Paris");
+        Company company = new Company("TechCorp", 1000000);
+        company.createLinkLocatedIn(city);
+
+        Investment investment = new Investment(500000);
+        company.createLinkOwns(investment);
+
+        Investor investor = new Investor("David", "French");
+        investor.createLinkObjectInvestment(investment);
+
+        System.out.println(department);
+        System.out.println(manager);
+        System.out.println(senior);
+        System.out.println(junior);
+        System.out.println(company);
+        System.out.println(investor);
+        System.out.println(investment);
     }
 }
