@@ -33,5 +33,34 @@ public class Main {
 
         c1.setValue(3, 4);
         System.out.println("conjugate(" + c1 + ") = " + c1.conjugate());
+
+        System.out.println("\n=== Exercise 3 Model Test ===");
+
+        Instruction instruction = new Instruction("Do 10 push-ups");
+        Frequency frequency = new Frequency(3, "times per week");
+        Repetition repetition = new Repetition(10);
+        Set set = new Set(repetition);
+
+        Exercise exercise = new Exercise("EX01", "Push-Ups");
+        exercise.setInstructions(instruction.instruction());
+        exercise.setFrequency(frequency);
+        exercise.addSet(set);
+        exercise.markComplete();
+        System.out.println(exercise);
+
+        DaySlot daySlot = new DaySlot(DayEnum.MONDAY, "Monday Slot");
+        daySlot.addExercise(exercise);
+        System.out.println(daySlot);
+
+        Schedule schedule = new Schedule();
+        schedule.addDaySlot(daySlot);
+        System.out.println(schedule);
+
+        ProgramAGG program = new ProgramAGG("P01", "Fitness Program");
+        program.setDescription("A weekly beginner fitness program.");
+        program.setDuration("4 weeks");
+        program.addExercise(exercise);
+        program.markComplete();
+        System.out.println(program);
     }
 }
